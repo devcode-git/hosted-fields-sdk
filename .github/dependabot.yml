@@ -6,10 +6,12 @@ updates:
       interval: "weekly"
       timezone: "Europe/Stockholm"
     groups:
-      # Build tooling moves together in one pull request. The runtime dependency is resolved
-      # by whoever installs the package, so it keeps its own pull request.
+      # Minor and patch updates of build tooling move together in one pull request. Major
+      # versions keep one each, and so does the runtime dependency, which is resolved by
+      # whoever installs the package.
       dev-toolchain:
         dependency-type: "development"
+        update-types: ["minor", "patch"]
   - package-ecosystem: "github-actions"
     directory: "/"
     schedule:
