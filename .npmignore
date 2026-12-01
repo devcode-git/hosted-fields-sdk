@@ -1,6 +1,6 @@
 src
 *.tgz
-.eslintrc
+eslint.config.mjs
 .npmrc
 .babelrc
 yarn.lock
