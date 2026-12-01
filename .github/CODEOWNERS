@@ -8,7 +8,7 @@
 /.github/                    @devcode-git/fe-owner-hosted-fields
 /scripts/                    @devcode-git/fe-owner-hosted-fields
 /.babelrc                    @devcode-git/fe-owner-hosted-fields
-/.eslintrc                   @devcode-git/fe-owner-hosted-fields
+/eslint.config.mjs           @devcode-git/fe-owner-hosted-fields
 /.npmignore                  @devcode-git/fe-owner-hosted-fields
 /index.d.ts                  @devcode-git/fe-owner-hosted-fields
 /README.md                   @devcode-git/fe-owner-hosted-fields
