@@ -1,0 +1,19 @@
+version: 2
+updates:
+  - package-ecosystem: "npm"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+      timezone: "Europe/Stockholm"
+    groups:
+      # Build tooling moves together in one pull request. The runtime dependency is resolved
+      # by whoever installs the package, so it keeps its own pull request.
+      dev-toolchain:
+        dependency-type: "development"
+  - package-ecosystem: "github-actions"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+    groups:
+      actions:
+        patterns: ["*"]
