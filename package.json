@@ -29,19 +29,19 @@
     "check:brand:test": "node scripts/check-brand-package.test.mjs"
   },
   "devDependencies": {
-    "@babel/cli": "^7.26.4",
-    "@babel/core": "^7.26.7",
-    "@babel/eslint-parser": "^7.26.5",
-    "@babel/plugin-transform-runtime": "^7.25.9",
-    "@babel/preset-env": "^7.26.7",
+    "@babel/cli": "^8.1.4",
+    "@babel/core": "^8.1.4",
+    "@babel/eslint-parser": "^8.1.2",
+    "@babel/plugin-transform-runtime": "^8.1.2",
+    "@babel/preset-env": "^8.1.4",
     "babel-plugin-rewire": "^1.2.0",
     "babelify": "^10.0.0",
     "browserify": "^17.0.0",
-    "eslint": "^8.57.1",
-    "jasmine-core": "^4.0.1",
+    "eslint": "^10.16.0",
+    "jasmine-core": "^7.0.2",
     "ncp": "^2.0.0",
     "recursive-uglifyjs": "0.2.0",
-    "rimraf": "^3.0.2",
+    "rimraf": "^6.1.4",
     "watchify": "^4.0.0"
   },
   "keywords": [
