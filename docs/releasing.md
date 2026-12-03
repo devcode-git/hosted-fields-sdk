@@ -10,7 +10,10 @@ One workflow, `.github/workflows/build_and_publish.yaml`:
 | When | What runs |
 | --- | --- |
 | Pull request to `master` | `npm ci`, `npm run build` (lints), the build guard and its regression cases |
-| Push to `master` | The same, then `npm publish` **if the version in `package.json` is not on npm yet** |
+| Push to `master` | The same, then a `publish` job that builds again and runs `npm publish` **if the version in `package.json` is not on npm yet** |
+
+The `publish` job runs in the `production` environment, which accepts `master` only, and the npm
+token is a secret of that environment. A workflow on another branch cannot read it.
 
 So the version bump is the release switch: a merge that bumps the version publishes it, and a merge
 that does not (docs, CI) publishes nothing. There are no release branches and no git tags. The
@@ -36,8 +39,8 @@ published package holds `dist/`, `index.d.ts`, `README.md` and `package.json`.
 
 ### After the merge
 
-- [ ] The workflow run on `master` is green and its "Publish to npm" step ran (it is skipped when
-      the version already exists).
+- [ ] The workflow run on `master` is green and the "Publish to npm" step of its `publish` job ran
+      (it is skipped when the version already exists).
 - [ ] `npm view hosted-fields-sdk version` prints the new version.
 - [ ] The protocol table in the internal Hosted Fields repository is updated if an action or its
       payload changed.
@@ -68,5 +71,5 @@ A published version cannot be changed, and npm does not allow a version number t
 
 - **The version already exists (E403):** the check before the publish step should have skipped it.
   Bump the version and merge again.
-- **Authentication:** the step uses the repository secret `NPM_TOKEN`. An expired token is replaced
-  by a repository admin; rerun the failed job afterwards.
+- **Authentication:** the step uses the secret `NPM_TOKEN` of the `production` environment. An
+  expired token is replaced there by a repository admin; rerun the failed job afterwards.

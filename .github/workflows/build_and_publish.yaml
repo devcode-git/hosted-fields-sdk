@@ -8,6 +8,10 @@ on:
     branches:
       - master
     types: [opened, synchronize, reopened, edited]
+
+permissions:
+  contents: read
+
 jobs:
   build:
     runs-on: ubuntu-latest
@@ -20,7 +24,6 @@ jobs:
         uses: actions/setup-node@v6
         with:
           node-version-file: .nvmrc
-          registry-url: 'https://registry.npmjs.org'
       - name: Install dependencies
         run: npm ci
 
@@ -35,10 +38,39 @@ jobs:
       - name: Assert the package carries no company name
         run: node scripts/check-brand-package.mjs
 
+  # The one check the master ruleset requires, so renaming or adding a job above never blocks
+  # pull requests on a check name that no longer reports.
+  checks_passed:
+    name: Checks passed
+    runs-on: ubuntu-latest
+    needs: [build]
+    # always() so a red dependency fails this job; a skipped job would report no failure.
+    if: always()
+    steps:
+      - name: Require green dependencies
+        run: |
+          [[ "${{ needs.build.result }}" == "success" ]] || { echo "::error::build: ${{ needs.build.result }}"; exit 1; }
+
+  # The npm token is a secret of the `production` environment, which accepts master only, so a
+  # workflow on another branch cannot read it.
+  publish:
+    runs-on: ubuntu-latest
+    needs: [build]
+    if: github.event_name == 'push' && github.ref == 'refs/heads/master'
+    environment: production
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v5
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v6
+        with:
+          node-version-file: .nvmrc
+          registry-url: 'https://registry.npmjs.org'
+
       # npm rejects a republish with E403, so a merge that does not bump the version would turn master red.
       - name: Check whether this version is already on npm
         id: npm
-        if: github.event_name == 'push' && github.ref == 'refs/heads/master'
         run: |
           NAME=$(node -p "require('./package.json').name")
           VERSION=$(node -p "require('./package.json').version")
@@ -48,6 +80,19 @@ jobs:
           else
             echo "published=false" >> "$GITHUB_OUTPUT"
           fi
+
+      - name: Install dependencies
+        if: steps.npm.outputs.published == 'false'
+        run: npm ci
+
+      - name: Build the project
+        if: steps.npm.outputs.published == 'false'
+        run: npm run build
+
+      # Scans the package this job is about to publish, not the one the build job made.
+      - name: Assert the package carries no company name
+        if: steps.npm.outputs.published == 'false'
+        run: node scripts/check-brand-package.mjs
 
       - name: Publish to npm
         if: steps.npm.outputs.published == 'false'
