@@ -12,12 +12,26 @@ One workflow, `.github/workflows/build_and_publish.yaml`:
 | Pull request to `master` | `npm ci`, `npm run build` (lints), the build guard and its regression cases |
 | Push to `master` | The same, then a `publish` job that builds again and runs `npm publish` **if the version in `package.json` is not on npm yet** |
 
+Both also run `Checks passed`, the one check `master` requires. It fails when the build job fails.
+
 The `publish` job runs in the `production` environment, which accepts `master` only, and the npm
 token is a secret of that environment. A workflow on another branch cannot read it.
 
 So the version bump is the release switch: a merge that bumps the version publishes it, and a merge
 that does not (docs, CI) publishes nothing. There are no release branches and no git tags. The
 published package holds `dist/`, `index.d.ts`, `README.md` and `package.json`.
+
+## Merging to `master`
+
+`master` only takes pull requests. One needs:
+
+- one approval, from someone other than the person who pushed last; a new push dismisses earlier
+  approvals;
+- every review conversation resolved;
+- a branch that is up to date with `master`;
+- a green `Checks passed`.
+
+Nobody can bypass these rules, repository admins included.
 
 ## Checklist
 
