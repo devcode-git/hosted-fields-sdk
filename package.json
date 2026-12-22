@@ -1,6 +1,6 @@
 {
   "name": "hosted-fields-sdk",
-  "version": "1.3.6",
+  "version": "1.3.7",
   "description": "Hosted fields sdk",
   "main": "dist/index.js",
   "types": "index.d.ts",
@@ -19,7 +19,7 @@
     }
   },
   "scripts": {
-    "test": "test",
+    "test": "node --test \"test/*.test.mjs\"",
     "eslint": "eslint src",
     "build": "rimraf dist && npm run eslint && npm run build:cjs && npm run build:esm && npm run uglify",
     "build:cjs": "babel src --out-dir dist --env-name cjs",
@@ -34,11 +34,10 @@
     "@babel/eslint-parser": "^7.26.5",
     "@babel/plugin-transform-runtime": "^7.25.9",
     "@babel/preset-env": "^7.26.7",
-    "babel-plugin-rewire": "^1.2.0",
     "babelify": "^10.0.0",
     "browserify": "^17.0.0",
     "eslint": "^9.39.5",
-    "jasmine-core": "^4.0.1",
+    "jsdom": "^31.3.0",
     "ncp": "^2.0.0",
     "recursive-uglifyjs": "0.2.0",
     "rimraf": "^3.0.2",

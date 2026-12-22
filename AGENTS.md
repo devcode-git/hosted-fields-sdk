@@ -33,12 +33,18 @@ people and agents changing the SDK.
 ```bash
 nvm use && npm ci
 npm run build              # lint, then CommonJS to dist/ and ES modules to dist/esm/, minified
+npm test                   # runs the built dist/ in jsdom (run after npm run build)
 npm run eslint             # lint only
 npm run check:brand        # the package npm would publish carries no company name (run after build)
 npm run check:brand:test   # the guard's own regression cases
 ```
 
-`npm test` is a placeholder and fails; there are no unit tests yet.
+The tests in `test/` load the built package into a jsdom page and stand in for the hosted fields
+page: they record what the SDK posts to each iframe and send its answers back (`test/sdk.mjs`). The
+SDK keeps its state in the module, so each test loads a fresh copy. A change to a message or to what
+`setup`, `get`, `reset` or `updateStyles` do comes with a test there. The SDK and the hosted fields
+page are run together, in a browser, by the contract test in the hosted fields repository, which
+uses the published package.
 
 `dist/` is committed. A pull request that changes `src/` also commits the rebuilt `dist/`. The
 workflow builds again before it publishes, so npm gets a fresh build either way; the committed copy
@@ -56,6 +62,7 @@ the consuming project (`npm i ../hosted-fields-sdk/hosted-fields-sdk-<version>.t
 | `src/sdk/api/actions.js` | The action names. The hosted fields page declares the same names in its own code |
 | `src/sdk/model/field/index.js` | `Field` and `FieldTypes` |
 | `index.d.ts` | The published types |
+| `test/` | The tests, and `sdk.mjs`, which loads the package for them |
 | `scripts/check-brand-package.mjs` | The build guard |
 | `CHANGES.md` | Release notes, newest first |
 
