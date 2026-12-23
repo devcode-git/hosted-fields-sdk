@@ -9,7 +9,7 @@ One workflow, `.github/workflows/build_and_publish.yaml`:
 
 | When | What runs |
 | --- | --- |
-| Pull request to `master` | `npm ci`, `npm run build` (lints), the build guard and its regression cases |
+| Pull request to `master` | `npm ci`, `npm run build` (lints), `npm test`, the build guard and its regression cases |
 | Push to `master` | The same, then a `publish` job that builds again and runs `npm publish` **if the version in `package.json` is not on npm yet** |
 
 Both also run `Checks passed`, the one check `master` requires. It fails when the build job fails.

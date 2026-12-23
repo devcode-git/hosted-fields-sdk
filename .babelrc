@@ -1,7 +1,6 @@
 {
     "plugins": [
-        "@babel/plugin-transform-runtime",
-        "rewire"
+        "@babel/plugin-transform-runtime"
     ],
     "env": {
         "cjs": {

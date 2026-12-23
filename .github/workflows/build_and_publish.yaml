@@ -30,6 +30,9 @@ jobs:
       - name: Build the project
         run: npm run build
 
+      - name: Test the built package
+        run: npm test
+
       # The guard's own regression cases, so a refactor that silently stops catching names fails here.
       - name: Test the brand guard
         run: node scripts/check-brand-package.test.mjs
