@@ -65,6 +65,7 @@ the consuming project (`npm i ../hosted-fields-sdk/hosted-fields-sdk-<version>.t
 | `test/` | The tests, and `sdk.mjs`, which loads the package for them |
 | `scripts/check-brand-package.mjs` | The build guard |
 | `CHANGES.md` | Release notes, newest first |
+| `REVIEW.md` | What a review of a pull request reads first and what it leaves alone. GitHub Copilot's automatic review follows it |
 
 ## Gotchas
 
