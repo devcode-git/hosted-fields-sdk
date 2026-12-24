@@ -32,9 +32,11 @@ Copilot's automatic review reads this file.
   change does not handle and the callback it assumes is there.
 - **An option, from the call to the iframe.** When the diff adds or changes an option, a function
   or what a callback receives, follow it from what `setup` or `Field` accepts to the message the
-  iframe gets, in each render mode. Raise one that is accepted and never sent, or sent in one mode
-  only. `AGENTS.md`, rule 4, and the checklist say which texts follow the API; raise as well a text
-  about an existing option that the diff makes untrue.
+  iframe gets, in each render mode. Raise one the iframe needs and never gets, and one sent in one
+  mode only where `AGENTS.md`, "Gotchas", does not say that is intended. An option the SDK uses
+  itself, a callback for example, has no message to reach. `AGENTS.md`, rule 4, and the checklist
+  say which texts follow the API; raise as well a text about an existing option that the diff makes
+  untrue.
 - **The failure branch.** For everything the diff adds that can fail (creating an iframe, a load and
   a callback of the integrator's that throws are examples, not the whole list), read what happens
   when it fails and what the next `get` or `setup` finds. A callback that is then never called, and
