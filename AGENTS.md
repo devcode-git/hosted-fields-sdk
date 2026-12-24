@@ -65,7 +65,7 @@ the consuming project (`npm i ../hosted-fields-sdk/hosted-fields-sdk-<version>.t
 | `test/` | The tests, and `sdk.mjs`, which loads the package for them |
 | `scripts/check-brand-package.mjs` | The build guard |
 | `CHANGES.md` | Release notes, newest first |
-| `REVIEW.md` | What a review of a pull request reads first and what it leaves alone. GitHub Copilot's automatic review follows it |
+| `REVIEW.md` | What a review of a pull request looks for and what it leaves alone. GitHub Copilot's automatic review follows it |
 
 ## Gotchas
 
@@ -80,8 +80,9 @@ the consuming project (`npm i ../hosted-fields-sdk/hosted-fields-sdk-<version>.t
 - **`reset()` clears the SDK's list of iframes; it does not remove them from the page.** In
   `multiple` mode `setup` appends to that list, so an integration that renders again without
   `reset()` waits in `get` for answers from iframes that are gone.
-- **`noAttributeValueFormatting`** makes the input's `id` and `name` exactly the field's, which
-  browser autofill needs. Without it the hosted fields page appends `-input`. The default cannot
+- **`noAttributeValueFormatting`** makes the input's `id` exactly the field's, which browser
+  autofill needs. Without it the hosted fields page appends `-input` to the id. The input's `name`
+  is the field's either way, and the input's id when the field has no name. The default cannot
   change: integrators' CSS targets those ids.
 - **Click to Pay** is set up in the single iframe, or in `multiple` mode in the last iframe to load
   and only when `onLoadCallback` is given. Use `single` for it.

@@ -35,7 +35,7 @@ Nobody can bypass these rules, repository admins included.
 
 GitHub Copilot reviews the pull request without being asked: when it is opened or marked ready, and
 again after every push. A draft is not reviewed. The conversations it opens are among those to
-resolve, and [`REVIEW.md`](../REVIEW.md) says what that review reads and what it leaves alone.
+resolve, and [`REVIEW.md`](../REVIEW.md) says what that review looks for and what it leaves alone.
 
 ## Checklist
 
